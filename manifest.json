@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Stats for Me",
+  "version": "0.1.0",
+  "description": "Thống kê kênh và video YouTube cá nhân bằng API chính thức.",
+  "icons": {
+    "16": "icons/y-16.png",
+    "32": "icons/y-32.png",
+    "48": "icons/y-48.png",
+    "128": "icons/y-128.png"
+  },
+  "permissions": ["identity", "storage"],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://youtube.googleapis.com/*",
+    "https://youtubeanalytics.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "944905648226-31m1vg5auf0qf6vbo7o8toulnaph2dsb.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/youtube.readonly",
+      "https://www.googleapis.com/auth/yt-analytics.readonly"
+    ]
+  },
+  "action": {
+    "default_title": "YouTube Stats for Me · biểu tượng Y",
+    "default_icon": {
+      "16": "icons/y-16.png",
+      "32": "icons/y-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thống kê YouTube</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">Y</span><div><strong>Thống kê kênh</strong><small id="channel-name">Kênh của bạn</small></div></div>
+        <button id="refresh" class="icon-button" type="button" title="Làm mới">↻</button>
+      </header>
+
+      <div class="toolbar">
+        <label for="period">Khoảng thời gian</label>
+        <select id="period" aria-label="Khoảng thời gian">
+          <option value="7">7 ngày qua</option>
+          <option value="28">28 ngày qua</option>
+          <option value="365" selected>365 ngày qua</option>
+        </select>
+      </div>
+
+      <div id="notice" class="notice" role="status">Đang tải số liệu…</div>
+
+      <main id="cards" class="cards" hidden>
+        <section class="stat-card">
+          <div class="card-heading"><span class="metric-icon">◷</span><span>Thời gian xem</span></div>
+          <div class="metric-value" id="watch-value">—</div>
+          <div class="metric-trend" id="watch-trend"></div>
+          <svg id="watch-chart" class="sparkline" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </section>
+        <section class="stat-card">
+          <div class="card-heading"><span class="metric-icon">◉</span><span>Lượt xem</span></div>
+          <div class="metric-value" id="views-value">—</div>
+          <div class="metric-trend" id="views-trend"></div>
+          <svg id="views-chart" class="sparkline" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </section>
+        <section class="stat-card">
+          <div class="card-heading"><span class="metric-icon">♙</span><span>Người đăng ký tăng thêm</span></div>
+          <div class="metric-value" id="subs-value">—</div>
+          <div class="metric-trend" id="subs-trend"></div>
+          <svg id="subs-chart" class="sparkline" viewBox="0 0 260 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </section>
+      </main>
+
+      <div id="connection" class="connection" hidden>
+        <div class="connection-icon">▥</div>
+        <h2>Kết nối kênh YouTube</h2>
+        <p>Cho phép extension đọc số liệu kênh YouTube đã cấp quyền.</p>
+        <button id="connect" class="primary-button" type="button">Kết nối kênh</button>
+      </div>
+
+      <footer class="footer">
+        <span>Ngày báo cáo theo giờ Pacific · dữ liệu có thể trễ 48–72 giờ</span>
+        <div class="footer-actions"><button id="switch-channel" type="button" hidden>Chọn kênh khác</button><button id="disconnect" type="button" hidden>Ngắt kết nối</button></div>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
